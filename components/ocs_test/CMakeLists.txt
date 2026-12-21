@@ -5,6 +5,7 @@ idf_component_register(
     "test_task.cpp"
     "test_timer.cpp"
     "test_gpio.cpp"
+    "memory_partition.cpp"
     "memory_storage.cpp"
     "status_storage.cpp"
     "task_scheduler_runner.cpp"
@@ -18,6 +19,7 @@ idf_component_register(
     "ocs_storage"
     "ocs_diagnostic"
     "ocs_scheduler"
+    "ocs_system"
 
     INCLUDE_DIRS
     ".."
