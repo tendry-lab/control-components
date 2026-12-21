@@ -5,6 +5,7 @@ idf_component_register(
 
     "target_esp32/test_rt_delayer.cpp"
     "target_esp32/test_high_resolution_timer.cpp"
+    "target_esp32/test_partition.cpp"
 
     REQUIRES
     "unity"

@@ -24,6 +24,7 @@ idf_component_register(
     "target_esp32/high_resolution_timer_builder.cpp"
     "target_esp32/le_crc32_calculator.cpp"
     "target_esp32/ota_blob_writer.cpp"
+    "target_esp32/partition.cpp"
     "target_esp32/partition_blob_writer.cpp"
     "target_esp32/cache_blob_writer.cpp"
     "target_esp32/spiffs_blob_writer.cpp"
