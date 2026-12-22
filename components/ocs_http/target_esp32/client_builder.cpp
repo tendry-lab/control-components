@@ -35,5 +35,9 @@ ClientSharedPtr make_client_shared(esp_http_client_config_t& config) {
     return ClientSharedPtr(esp_http_client_init(&config), ClientDeleter());
 }
 
+ClientUniquePtr make_client_unique(esp_http_client_config_t& config) {
+    return ClientUniquePtr(esp_http_client_init(&config));
+}
+
 } // namespace http
 } // namespace ocs
