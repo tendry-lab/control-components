@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2025 Tendry Lab
+ * SPDX-FileCopyrightText: 2025-2026 Tendry Lab
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -11,6 +11,14 @@
 
 namespace ocs {
 namespace http {
+
+//! Close the connection and free the client.
+//!
+//! @remarks
+//!  Failures are logged, the client is always freed.
+struct ClientDeleter {
+    void operator()(esp_http_client_handle_t client) const;
+};
 
 using ClientSharedPtr =
     std::shared_ptr<std::remove_pointer<esp_http_client_handle_t>::type>;
