@@ -42,7 +42,7 @@ ApNetwork::ApNetwork(INetworkHandler& handler, const ApNetworkConfig& config)
 
 ApNetwork::~ApNetwork() {
     ESP_ERROR_CHECK(esp_event_handler_instance_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID,
-                                                          &instance_any_id_));
+                                                          instance_any_id_));
 
     ESP_ERROR_CHECK(esp_wifi_deinit());
     ESP_ERROR_CHECK(esp_event_loop_delete_default());

@@ -60,10 +60,10 @@ StaNetwork::StaNetwork(INetworkHandler& handler, const StaNetworkConfig& config)
 
 StaNetwork::~StaNetwork() {
     ESP_ERROR_CHECK(esp_event_handler_instance_unregister(WIFI_EVENT, ESP_EVENT_ANY_ID,
-                                                          &instance_any_id_));
+                                                          instance_any_id_));
 
     ESP_ERROR_CHECK(esp_event_handler_instance_unregister(IP_EVENT, IP_EVENT_STA_GOT_IP,
-                                                          &instance_got_ip_));
+                                                          instance_got_ip_));
 
     ESP_ERROR_CHECK(esp_wifi_deinit());
     ESP_ERROR_CHECK(esp_event_loop_delete_default());
