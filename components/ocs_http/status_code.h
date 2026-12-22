@@ -12,6 +12,8 @@ namespace http {
 enum class StatusCode {
     // RFC 9110, 15.3.1
     OK = 200,
+    // RFC 9110, 15.3.2
+    Created = 201,
     // RFC 9110, 15.4.2
     MovedPermanently = 301,
     // RFC 9110, 15.4.5
