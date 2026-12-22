@@ -30,7 +30,7 @@ public:
     virtual ~IStaNetwork() = default;
 
     //! Return various network characteristics.
-    virtual Info get_info() = 0;
+    virtual Info get_info() const = 0;
 };
 
 } // namespace net

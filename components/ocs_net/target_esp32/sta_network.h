@@ -32,7 +32,7 @@ public:
     ~StaNetwork();
 
     //! Return various network characteristics.
-    IStaNetwork::Info get_info() override;
+    IStaNetwork::Info get_info() const override;
 
     //! Start the WiFi connection process.
     status::StatusCode start() override;

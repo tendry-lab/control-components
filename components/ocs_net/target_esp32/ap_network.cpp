@@ -52,7 +52,7 @@ ApNetwork::~ApNetwork() {
     configASSERT(esp_netif_deinit() == ESP_ERR_NOT_SUPPORTED);
 }
 
-IApNetwork::Info ApNetwork::get_info() {
+IApNetwork::Info ApNetwork::get_info() const {
     core::LockGuard lock(mu_);
 
     return IApNetwork::Info {

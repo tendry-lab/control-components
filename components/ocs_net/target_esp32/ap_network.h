@@ -34,7 +34,7 @@ public:
     ~ApNetwork();
 
     //! Return various network characteristics.
-    IApNetwork::Info get_info() override;
+    IApNetwork::Info get_info() const override;
 
     //! Start the WiFi connection process.
     status::StatusCode start() override;
@@ -65,7 +65,7 @@ private:
 
     esp_event_handler_instance_t instance_any_id_ { nullptr };
 
-    core::StaticMutex mu_;
+    mutable core::StaticMutex mu_;
     core::Cond cond_;
     status::StatusCode code_ { status::StatusCode::Last };
     uint8_t connection_count_ { 0 };
