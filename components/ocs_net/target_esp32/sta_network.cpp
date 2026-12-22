@@ -73,7 +73,7 @@ StaNetwork::~StaNetwork() {
     configASSERT(esp_netif_deinit() == ESP_ERR_NOT_SUPPORTED);
 }
 
-IStaNetwork::Info StaNetwork::get_info() {
+IStaNetwork::Info StaNetwork::get_info() const {
     return IStaNetwork::Info {
         .ssid = config_.get_ssid(),
         .rssi = get_rssi(),
