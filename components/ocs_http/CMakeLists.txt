@@ -5,6 +5,7 @@ idf_component_register(
     "router.cpp"
 
     "target_esp32/server.cpp"
+    "target_esp32/client.cpp"
     "target_esp32/client_builder.cpp"
     "target_esp32/client_reader.cpp"
     "target_esp32/response_writer.cpp"
@@ -16,6 +17,10 @@ idf_component_register(
     "esp_http_client"
     "ocs_core"
     "ocs_net"
+    "ocs_system"
+
+    PRIV_REQUIRES
+    "mbedtls"
 
     INCLUDE_DIRS
     ".."
