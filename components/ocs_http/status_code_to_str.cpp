@@ -12,6 +12,8 @@ const char* status_code_to_str(StatusCode code) {
     switch (code) {
     case StatusCode::OK:
         return "200 OK";
+    case StatusCode::Created:
+        return "201 Created";
     case StatusCode::MovedPermanently:
         return "301 Moved Permanently";
     case StatusCode::NotModified:
