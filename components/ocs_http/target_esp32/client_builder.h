@@ -23,7 +23,11 @@ struct ClientDeleter {
 using ClientSharedPtr =
     std::shared_ptr<std::remove_pointer<esp_http_client_handle_t>::type>;
 
+using ClientUniquePtr =
+    std::unique_ptr<std::remove_pointer<esp_http_client_handle_t>::type, ClientDeleter>;
+
 ClientSharedPtr make_client_shared(esp_http_client_config_t& config);
+ClientUniquePtr make_client_unique(esp_http_client_config_t& config);
 
 } // namespace http
 } // namespace ocs
