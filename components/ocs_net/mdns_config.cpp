@@ -26,7 +26,7 @@ MdnsConfig::MdnsConfig(storage::IStorage& storage, const system::DeviceInfo& dev
     auto code = algo::StorageOps::prob_read(storage_, hostname_key_, hostname_,
                                             max_hostname_len_);
     if (code != status::StatusCode::OK) {
-        strncpy(hostname_, device_info.get_fw_name(), sizeof(hostname_));
+        strncpy(hostname_, device_info.get_fw_name(), sizeof(hostname_) - 1);
     }
 }
 

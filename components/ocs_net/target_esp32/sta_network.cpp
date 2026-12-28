@@ -86,10 +86,10 @@ status::StatusCode StaNetwork::start() {
     memset(&wifi_config, 0, sizeof(wifi_config));
 
     strncpy(reinterpret_cast<char*>(wifi_config.sta.ssid), config_.get_ssid(),
-            sizeof(wifi_config.sta.ssid));
+            sizeof(wifi_config.sta.ssid) - 1);
 
     strncpy(reinterpret_cast<char*>(wifi_config.sta.password), config_.get_password(),
-            sizeof(wifi_config.sta.password));
+            sizeof(wifi_config.sta.password) - 1);
 
     wifi_config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
 

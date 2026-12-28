@@ -67,10 +67,10 @@ status::StatusCode ApNetwork::start() {
     memset(&wifi_config, 0, sizeof(wifi_config));
 
     strncpy(reinterpret_cast<char*>(wifi_config.ap.ssid), config_.get_ssid(),
-            sizeof(wifi_config.ap.ssid));
+            sizeof(wifi_config.ap.ssid) - 1);
 
     strncpy(reinterpret_cast<char*>(wifi_config.ap.password), config_.get_password(),
-            sizeof(wifi_config.ap.password));
+            sizeof(wifi_config.ap.password) - 1);
 
     wifi_config.ap.channel = config_.get_channel();
     wifi_config.ap.max_connection = config_.get_max_conn();
