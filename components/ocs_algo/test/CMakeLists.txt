@@ -5,10 +5,13 @@ idf_component_register(
     "test_time_ops.cpp"
     "test_uri_ops.cpp"
     "test_storage_ops.cpp"
+    "test_scheduler_ops.cpp"
 
     REQUIRES
     "unity"
     "ocs_algo"
     "ocs_core"
+    "ocs_scheduler"
+    "ocs_system"
     "ocs_test"
 )
