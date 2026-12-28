@@ -3,8 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include "ocs_storage/async_storage.h"
+#include <utility>
+
 #include "ocs_core/lock_guard.h"
+#include "ocs_storage/async_storage.h"
 
 namespace ocs {
 namespace storage {
@@ -89,7 +91,7 @@ status::StatusCode AsyncStorage::erase_all() {
 
 status::StatusCode AsyncStorage::schedule_(SyncFlag sync_flag,
                                            scheduler::IFuncScheduler::Func func) {
-    auto future = func_scheduler_.add(func);
+    auto future = func_scheduler_.add(std::move(func));
     if (!future) {
         return status::StatusCode::InvalidState;
     }

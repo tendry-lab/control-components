@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <utility>
+
 #include "ocs_scheduler/event_func_scheduler.h"
 
 namespace ocs {
@@ -19,7 +21,7 @@ EventFuncScheduler::EventFuncScheduler(IFuncScheduler& func_scheduler,
 }
 
 EventFuncScheduler::FuturePtr EventFuncScheduler::add(Func func) {
-    auto future = func_scheduler_.add(func);
+    auto future = func_scheduler_.add(std::move(func));
     if (!future) {
         return nullptr;
     }

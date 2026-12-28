@@ -4,6 +4,7 @@
  */
 
 #include <cstring>
+#include <utility>
 
 #include "ocs_core/freertos.h"
 #include "ocs_core/log.h"
@@ -59,7 +60,7 @@ scheduler::AsyncFuncScheduler::FuturePtr Store::schedule(io::gpio::GpioNum gpio_
         return nullptr;
     }
 
-    return node->schedule(func);
+    return node->schedule(std::move(func));
 }
 
 Store::NodePtr Store::get_node_(io::gpio::GpioNum gpio_num) {
@@ -149,7 +150,7 @@ status::StatusCode Store::Node::add(Sensor& sensor) {
 }
 
 scheduler::AsyncFuncScheduler::FuturePtr Store::Node::schedule(Func func) {
-    return func_scheduler_.add([this, func]() {
+    return func_scheduler_.add([this, func = std::move(func)]() {
         return func(*bus_, sensors_);
     });
 }
