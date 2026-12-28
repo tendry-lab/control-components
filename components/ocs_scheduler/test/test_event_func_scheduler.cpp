@@ -17,6 +17,23 @@ namespace {
 
 system::HeapArena heap_arena;
 
+struct TestCopyCounter {
+    explicit TestCopyCounter(int& count)
+        : count(count) {
+    }
+
+    TestCopyCounter(const TestCopyCounter& other)
+        : count(other.count) {
+        ++count;
+    }
+
+    TestCopyCounter(TestCopyCounter&& other)
+        : count(other.count) {
+    }
+
+    int& count;
+};
+
 } // namespace
 
 TEST_CASE("Event func scheduler: event is posted when func is scheduled",
@@ -64,6 +81,23 @@ TEST_CASE("Event func scheduler: event isn't posted when func can't be scheduled
     }));
 
     TEST_ASSERT_EQUAL(0, xEventGroupGetBits(event_group.get()));
+}
+
+TEST_CASE("Event func scheduler: func isn't copied",
+          "[event_func_scheduler], [ocs_scheduler]") {
+    core::StaticEventGroup event_group;
+
+    AsyncFuncScheduler async_func_scheduler(heap_arena, 1);
+    EventFuncScheduler func_scheduler(async_func_scheduler, event_group.get(), BIT(1));
+
+    int copy_count = 0;
+
+    TEST_ASSERT_NOT_NULL(func_scheduler.add([counter = TestCopyCounter(copy_count)]() {
+        return status::StatusCode::OK;
+    }));
+
+    TEST_ASSERT_EQUAL(status::StatusCode::OK, async_func_scheduler.run());
+    TEST_ASSERT_EQUAL(0, copy_count);
 }
 
 } // namespace scheduler

@@ -3,10 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include "ocs_scheduler/async_func_scheduler.h"
+#include <utility>
+
 #include "ocs_core/freertos.h"
 #include "ocs_core/lock_guard.h"
 #include "ocs_core/log.h"
+#include "ocs_scheduler/async_func_scheduler.h"
 #include "ocs_status/code_to_str.h"
 
 namespace ocs {
@@ -41,7 +43,7 @@ status::StatusCode AsyncFuncScheduler::run() {
         std::swap(write_queue_, read_queue_);
     }
 
-    for (auto fn : *read_queue_) {
+    for (auto& fn : *read_queue_) {
         const auto code = fn();
         if (code != status::StatusCode::OK) {
             ocs_logw(log_tag, "failed to handle async event: %s",
@@ -66,7 +68,7 @@ AsyncFuncScheduler::FuturePtr AsyncFuncScheduler::add(AsyncFuncScheduler::Func f
         return nullptr;
     }
 
-    write_queue_->push_back([func, future]() {
+    write_queue_->push_back([func = std::move(func), future]() {
         return future->notify(func());
     });
 
