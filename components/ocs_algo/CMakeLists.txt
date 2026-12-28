@@ -9,8 +9,10 @@ idf_component_register(
     "time_ops.cpp"
     "mdns_ops.cpp"
     "response_ops.cpp"
+    "scheduler_ops.cpp"
 
     REQUIRES
+    "ocs_scheduler"
     "ocs_storage"
     "ocs_status"
     "ocs_security"
