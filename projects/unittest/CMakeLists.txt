@@ -20,5 +20,11 @@ set(TEST_COMPONENTS
     ocs_algo
 )
 
+file(GLOB OCS_COMPONENTS
+    RELATIVE "${CMAKE_CURRENT_LIST_DIR}/../../components"
+    "${CMAKE_CURRENT_LIST_DIR}/../../components/ocs_*"
+)
+set(COMPONENTS main ${OCS_COMPONENTS})
+
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(unittests)
