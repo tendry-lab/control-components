@@ -19,7 +19,6 @@ namespace http {
 //! @remarks
 //!  - HTTPS servers are verified with the ESP-IDF certificate bundle.
 //!  - Each request opens a new connection.
-//!  - Not thread-safe.
 class Client : public IClient, private core::NonCopyable<> {
 public:
     struct Params {
