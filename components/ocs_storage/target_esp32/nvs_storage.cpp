@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include <algorithm>
 #include <cstring>
 
 #include "ocs_core/freertos.h"
@@ -23,7 +22,7 @@ NvsStorage::NvsStorage(const char* ns) {
     configASSERT(strlen(ns) <= max_namespace_len);
 
     memset(ns_, 0, sizeof(ns_));
-    strncpy(ns_, ns, std::min(static_cast<size_t>(max_namespace_len), strlen(ns)));
+    strncpy(ns_, ns, sizeof(ns_) - 1);
 }
 
 status::StatusCode NvsStorage::probe(const char* key, size_t& size) {

@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include <algorithm>
 #include <cstring>
 
 #include "ocs_core/freertos.h"
@@ -17,7 +16,7 @@ BasicCounter::BasicCounter(const char* id) {
     configASSERT(strlen(id));
 
     memset(buf_, 0, sizeof(buf_));
-    strncpy(buf_, id, std::min(static_cast<size_t>(bufsize_), strlen(id)));
+    strncpy(buf_, id, sizeof(buf_) - 1);
 }
 
 const char* BasicCounter::id() const {
