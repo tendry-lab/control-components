@@ -10,6 +10,7 @@ idf_component_register(
     "mdns_ops.cpp"
     "response_ops.cpp"
     "scheduler_ops.cpp"
+    "byte_ops.cpp"
 
     REQUIRES
     "ocs_scheduler"
