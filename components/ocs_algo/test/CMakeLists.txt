@@ -8,6 +8,8 @@ idf_component_register(
     "test_scheduler_ops.cpp"
     "test_byte_ops.cpp"
 
+    "target_esp32/test_task_ops.cpp"
+
     REQUIRES
     "unity"
     "ocs_algo"

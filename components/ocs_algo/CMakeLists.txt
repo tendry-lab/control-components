@@ -12,6 +12,8 @@ idf_component_register(
     "scheduler_ops.cpp"
     "byte_ops.cpp"
 
+    "target_esp32/task_ops.cpp"
+
     REQUIRES
     "ocs_scheduler"
     "ocs_storage"
