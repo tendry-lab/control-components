@@ -14,6 +14,7 @@ idf_component_register(
     "stream_transceiver.cpp"
     "byte_writer.cpp"
     "byte_reader.cpp"
+    "byte_stream_reader.cpp"
 
     REQUIRES
     "json"
