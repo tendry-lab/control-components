@@ -41,7 +41,7 @@ struct TestStreamReader : public IStreamReader {
         return cancel_status;
     }
 
-    status::StatusCode read(void* data, size_t& size) override {
+    status::StatusCode read(ByteWriter& writer) override {
         ++read_count;
 
         if (read_status != status::StatusCode::OK) {
@@ -52,9 +52,8 @@ struct TestStreamReader : public IStreamReader {
             return status::StatusCode::NoData;
         }
 
-        size = std::min(size, data_.back().size());
-
-        memcpy(data, data_.front().data(), size);
+        const std::string& data = data_.front();
+        writer.write(reinterpret_cast<const uint8_t*>(data.data()), data.size());
         data_.pop_front();
 
         return status::StatusCode::OK;

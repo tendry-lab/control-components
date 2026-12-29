@@ -5,6 +5,7 @@
 
 #pragma once
 
+#include "ocs_core/byte_writer.h"
 #include "ocs_status/code.h"
 
 namespace ocs {
@@ -13,13 +14,15 @@ namespace core {
 //! Stream reading process.
 //!
 //! @example
-//!  status::StatusCode read_data(IStreamReader& reader, void* data, size_t size) {
+//!  status::StatusCode read_data(IStreamReader& reader, uint8_t* buf, size_t size) {
 //!     if (const auto code = reader.begin(); code != status::StatusCode::OK) {
 //!         return code;
 //!     }
 //!
 //!     while (true) {
-//!         const auto code = reader.read(data, size);
+//!         ByteWriter writer(buf, size);
+//!
+//!         const auto code = reader.read(writer);
 //!         if (code != status::StatusCode::OK) {
 //!             if (code != status::StatusCode::NoData) {
 //!                 // Optionally it's possible to cancel the process and retry it later.
@@ -29,8 +32,7 @@ namespace core {
 //!             break;
 //!         }
 //!
-//!         // Handle data.
-//!         // size variable should contain the actual number of bytes that were read.
+//!         // Handle writer.get_len() bytes of buf.
 //!     }
 //!
 //!     return reader.end();
@@ -60,11 +62,14 @@ public:
     //!  - If the process is canceled it should be started from the beginning.
     virtual status::StatusCode cancel() = 0;
 
-    //! Read @p size bytes to @p data.
+    //! Read as many bytes as fit into the @p writer.
     //!
     //! @notes
-    //!  Reading is only allowed after the process was started correctly via begin() call.
-    virtual status::StatusCode read(void* data, size_t& size) = 0;
+    //!  - read() is allowed only when the process has been started via begin() call.
+    //!
+    //! @return
+    //!  - NoData if there is nothing left to read.
+    virtual status::StatusCode read(ByteWriter& writer) = 0;
 };
 
 } // namespace core

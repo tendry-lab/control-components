@@ -48,13 +48,11 @@ status::StatusCode StreamTransceiver::transceive() {
     }
 
     while (true) {
-        buffer_.clear();
+        ByteWriter chunk(buffer_.data(), buffer_.size());
 
-        size_t size = buffer_.capacity();
-
-        auto code = reader_.read(buffer_.data(), size);
+        auto code = reader_.read(chunk);
         if (code == status::StatusCode::OK) {
-            code = writer_.write(buffer_.data(), size);
+            code = writer_.write(chunk.get_data(), chunk.get_len());
         }
 
         if (code != status::StatusCode::OK) {

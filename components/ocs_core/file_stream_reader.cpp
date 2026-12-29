@@ -70,22 +70,25 @@ status::StatusCode FileStreamReader::cancel() {
     return ret ? status::StatusCode::Error : status::StatusCode::OK;
 }
 
-status::StatusCode FileStreamReader::read(void* data, size_t& size) {
+status::StatusCode FileStreamReader::read(ByteWriter& writer) {
     configASSERT(file_);
 
     if (feof(file_)) {
         return status::StatusCode::NoData;
     }
 
-    const auto read_bytes = fread(data, 1, size, file_);
-    if (read_bytes < size && ferror(file_)) {
+    const size_t len = writer.get_len();
+    const size_t left = writer.get_cap() - len;
+
+    const auto read_bytes = fread(writer.get_data() + len, 1, left, file_);
+    if (read_bytes < left && ferror(file_)) {
         ocs_loge(log_tag, "failed to read from file: path=%s err=%s", path_.c_str(),
                  std::strerror(errno));
 
         return status::StatusCode::Error;
     }
 
-    size = read_bytes;
+    writer.resize(len + read_bytes);
 
     return status::StatusCode::OK;
 }
