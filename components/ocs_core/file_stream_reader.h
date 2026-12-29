@@ -38,8 +38,8 @@ public:
     //! Start file reading from the beginning of the file.
     status::StatusCode cancel() override;
 
-    //! Read up to @p size bytes from file to @p data.
-    status::StatusCode read(void* data, size_t& size) override;
+    //! Read from file to @p writer until it's full or the file ends.
+    status::StatusCode read(ByteWriter& writer) override;
 
 private:
     const std::string path_;

@@ -169,16 +169,16 @@ TEST_CASE("Start HTTP server: chunked response", "[server], [ocs_http]") {
             return status::StatusCode::OK;
         }
 
-        status::StatusCode read(void* data, size_t& size) override {
+        status::StatusCode read(core::ByteWriter& writer) override {
             if (pos_ == response_.size()) {
                 return status::StatusCode::NoData;
             }
 
             const auto remain = response_.size() - pos_;
-            size = std::min(remain, chunk_size_);
 
-            memcpy(data, response_.data() + pos_, size);
-            pos_ += size;
+            pos_ +=
+                writer.write(reinterpret_cast<const uint8_t*>(response_.data()) + pos_,
+                             std::min(remain, chunk_size_));
 
             return status::StatusCode::OK;
         }

@@ -94,9 +94,12 @@ status::StatusCode Client::write_body_(esp_http_client_handle_t client,
     }
 
     for (size_t offset = 0; offset < request.content_length;) {
-        size_t size = std::min(params_.chunk_size, request.content_length - offset);
+        core::ByteWriter chunk(
+            chunk_.get(), std::min(params_.chunk_size, request.content_length - offset));
 
-        code = body.read(chunk_.get(), size);
+        code = body.read(chunk);
+
+        const size_t size = chunk.get_len();
         if (code == status::StatusCode::OK && !size) {
             code = status::StatusCode::NoData;
         }

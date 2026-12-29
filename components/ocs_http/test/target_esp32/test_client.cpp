@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <cstring>
 #include <optional>
+#include <string>
 
 #include "freertos/FreeRTOS.h"
 #include "unity.h"
@@ -84,14 +85,13 @@ public:
         return status::StatusCode::OK;
     }
 
-    status::StatusCode read(void* data, size_t& size) override {
+    status::StatusCode read(core::ByteWriter& writer) override {
         if (pos_ == size_) {
             return status::StatusCode::NoData;
         }
 
-        size = std::min({ size, chunk_size_, size_ - pos_ });
-        memset(data, 'a', size);
-        pos_ += size;
+        const std::string data(std::min(chunk_size_, size_ - pos_), 'a');
+        pos_ += writer.write(reinterpret_cast<const uint8_t*>(data.data()), data.size());
 
         return status::StatusCode::OK;
     }
