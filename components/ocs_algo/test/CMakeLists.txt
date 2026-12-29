@@ -6,6 +6,7 @@ idf_component_register(
     "test_uri_ops.cpp"
     "test_storage_ops.cpp"
     "test_scheduler_ops.cpp"
+    "test_byte_ops.cpp"
 
     REQUIRES
     "unity"
