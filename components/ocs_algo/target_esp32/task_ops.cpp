@@ -16,11 +16,12 @@ TaskOps::create(const TaskParams& params, TaskFunction_t func, void* arg) {
     BaseType_t ret = pdFAIL;
 
     if (params.psram) {
-        ret = xTaskCreateWithCaps(func, params.id, params.stack_size, arg,
-                                  params.priority, nullptr, MALLOC_CAP_SPIRAM);
+        ret = xTaskCreatePinnedToCoreWithCaps(func, params.id, params.stack_size, arg,
+                                              params.priority, nullptr, params.core,
+                                              MALLOC_CAP_SPIRAM);
     } else {
-        ret = xTaskCreate(func, params.id, params.stack_size, arg, params.priority,
-                          nullptr);
+        ret = xTaskCreatePinnedToCore(func, params.id, params.stack_size, arg,
+                                      params.priority, nullptr, params.core);
     }
 
     if (ret != pdPASS) {

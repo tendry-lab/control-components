@@ -23,6 +23,9 @@ struct TaskParams {
     //! Task priority. The higher the value, the higher the priority it'll have.
     UBaseType_t priority { tskIDLE_PRIORITY };
 
+    //! The core to run the task on, 0 or 1. By default the task runs on any core.
+    BaseType_t core { tskNO_AFFINITY };
+
     //! Place the stack in the PSRAM instead of the internal RAM. Such a task can't
     //! read or write the flash through the flash API, e.g. NVS or partitions: the PSRAM
     //! isn't available during these operations.
